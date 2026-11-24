@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
@@ -19,11 +20,8 @@ import model.UsuarioUiState
 class AuthManager (private val context: Context) {
     private val firebaseAuth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
     private val credentialManager: CredentialManager by lazy { CredentialManager.create(context) }
-    private val getGoogleIdOption: GetGoogleIdOption by lazy {
-        GetGoogleIdOption.Builder()
-            .setFilterByAuthorizedAccounts(false)
-            .setServerClientId("849718066612-uctb4r8v5ih37936n9dcmht0hm1b5oec.apps.googleusercontent.com")
-            .build()
+    private val getGoogleIdOption: GetSignInWithGoogleOption by lazy {
+        GetSignInWithGoogleOption.Builder("849718066612-uctb4r8v5ih37936n9dcmht0hm1b5oec.apps.googleusercontent.com").build()
     }
     private val getCredentialRequest: GetCredentialRequest by lazy {
         GetCredentialRequest.Builder()
