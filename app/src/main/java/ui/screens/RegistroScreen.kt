@@ -1,8 +1,10 @@
 package ui.screens
 
+import LoginState
 import android.app.AlertDialog
 import android.app.AlertDialog.Builder
 import androidx.collection.buildFloatSet
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,8 +42,15 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import com.example.InsertCode.R
 import com.google.firebase.auth.FirebaseAuth
 import ui.Screen
+import viewmodel.LoginViewmodel
 import viewmodel.UsuarioViewModel
 
 
@@ -49,11 +58,22 @@ import viewmodel.UsuarioViewModel
 
 fun RegistroScreen(
     navController: NavController,
-    viewModel: UsuarioViewModel
+    viewModel: UsuarioViewModel,
+    loginViewmodel: LoginViewmodel
 ) {
     var isPasswordVisible by remember { mutableStateOf(false) }
     var isPassword2Visible by remember { mutableStateOf(false) }
     val estado by viewModel.estado.collectAsState()
+    val loginState: LoginState by loginViewmodel.loginState.collectAsState()
+    val context = LocalContext.current
+
+    LaunchedEffect((loginState.loginStateType)) {
+        if (loginState.loginStateType == LoginState.LoginStateType.LOGGED_IN) {
+            navController.navigate(Screen.Home.rout) {
+                popUpTo(Screen.Login.rout) { inclusive = true }
+            }
+        }
+    }
 
     Box(Modifier.fillMaxSize()) {
         Column(
@@ -169,6 +189,33 @@ fun RegistroScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Registrarse")
+            }
+
+            Row() {
+                HorizontalDivider()
+            }
+
+            Button(
+                onClick = {
+                    loginViewmodel.login(context)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(Color.White)
+            ) {
+                Image(
+                    painterResource(R.drawable.googlelogo),
+                    contentDescription = ""
+
+                )
+                Text("Acceder con Google",
+                    modifier = Modifier.padding(horizontal = 12.dp))
+            }
+
+            if (loginState.loginStateType == LoginState.LoginStateType.ERROR) {
+                Text(
+                    loginState.errorMessage ?: "Error al iniciar sesión",
+                    color = MaterialTheme.colorScheme.error
+                )
             }
         }
     }

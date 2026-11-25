@@ -36,7 +36,7 @@ fun AppNavigation() {
                 SelectScreen(navController)
             }
             composable(Screen.Register.rout) {
-                RegistroScreen(navController, usuarioViewModel)
+                RegistroScreen(navController, usuarioViewModel, loginViewmodel)
             }
             composable(Screen.Login.rout) {
                 LoginScreen(navController, usuarioViewModel, loginViewmodel)
