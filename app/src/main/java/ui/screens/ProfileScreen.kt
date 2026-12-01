@@ -49,6 +49,9 @@ import viewmodel.UsuarioViewModel
 @Composable
 fun ProfileScreen(viewModel: UsuarioViewModel, navController: NavController, loginViewModel: LoginViewmodel){
     val estado by viewModel.estado.collectAsState()
+    val loginEstado by loginViewModel.loginState.collectAsState()
+
+    val correoUsuario = estado.correo.ifBlank { loginEstado.uiState?.correo ?: "" }
 
     
     Scaffold(
@@ -75,7 +78,7 @@ fun ProfileScreen(viewModel: UsuarioViewModel, navController: NavController, log
                         modifier = Modifier
                             .padding(vertical = 10.dp)
                     ) {
-                        Text("${estado.correo}",
+                        Text(correoUsuario,
                             style = MaterialTheme.typography.titleMedium )
                     }
                     Button(
