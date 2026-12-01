@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.AlertDialog
+import androidx.compose.material.Icon
+import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.Color
@@ -73,6 +75,21 @@ fun RegistroScreen(
                 popUpTo(Screen.Login.rout) { inclusive = true }
             }
         }
+    }
+
+    IconButton(
+        onClick = {
+            navController.navigate(Screen.Select.rout) {
+                popUpTo(navController.graph.id) {
+                    inclusive = true
+                }
+            }
+        }
+    ) {
+        Icon(
+            imageVector = Icons.Default.ArrowBackIosNew,
+            null
+        )
     }
 
     Box(Modifier.fillMaxSize()) {

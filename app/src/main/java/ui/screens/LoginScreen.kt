@@ -31,6 +31,7 @@ import viewmodel.UsuarioViewModel
 import androidx.compose.material.IconButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.ButtonColors
@@ -50,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.graphics.drawable.toDrawable
 import com.example.InsertCode.R
+import com.google.firebase.auth.FirebaseAuth
 import ui.Screen
 import viewmodel.LoginViewmodel
 
@@ -78,6 +80,21 @@ fun LoginScreen(
                 popUpTo(Screen.Login.rout) { inclusive = true }
             }
         }
+    }
+
+    IconButton(
+        onClick = {
+            navController.navigate(Screen.Select.rout) {
+                popUpTo(navController.graph.id) {
+                    inclusive = true
+                }
+            }
+        }
+    ) {
+        Icon(
+            imageVector = Icons.Default.ArrowBackIosNew,
+            null
+        )
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -159,6 +176,19 @@ fun LoginScreen(
 
             Row() {
                 HorizontalDivider()
+            }
+
+            Button(
+                onClick = {
+                    navController.navigate(Screen.Register.rout) {
+                        popUpTo(navController.graph.id) {
+                            inclusive = true
+                        }
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("No tiene cuenta? Registrarse")
             }
 
             Button(
