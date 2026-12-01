@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -45,7 +44,7 @@ data class DropdownItemRoute(
     val title: String
 )
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalGridApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RouteScreen(viewModel: UsuarioViewModel, navController: NavController, loginViewModel: LoginViewmodel) {
     var expanded by remember { mutableStateOf(false) }
