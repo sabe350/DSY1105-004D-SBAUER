@@ -85,7 +85,7 @@ fun ProfileScreen(viewModel: UsuarioViewModel, navController: NavController, log
                         onClick = {
                             viewModel.logOut()
                             loginViewModel.logOut()
-                            navController.navigate(Screen.Select.rout){popUpTo(navController.graph.id) {inclusive = true} }
+                            navController.navigate(Screen.Login.rout){popUpTo(navController.graph.id) {inclusive = true} }
                         },
                         modifier = Modifier.width(200.dp).padding(10.dp)
                     ) {

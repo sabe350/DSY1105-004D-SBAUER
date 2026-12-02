@@ -30,7 +30,7 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Select.rout
+        startDestination = Screen.Login.rout
         ) {
             composable(Screen.Select.rout) {
                 SelectScreen(navController)

@@ -82,20 +82,7 @@ fun LoginScreen(
         }
     }
 
-    IconButton(
-        onClick = {
-            navController.navigate(Screen.Select.rout) {
-                popUpTo(navController.graph.id) {
-                    inclusive = true
-                }
-            }
-        }
-    ) {
-        Icon(
-            imageVector = Icons.Default.ArrowBackIosNew,
-            null
-        )
-    }
+
 
     Box(Modifier.fillMaxSize()) {
         Column(

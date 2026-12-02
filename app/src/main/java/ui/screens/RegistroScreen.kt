@@ -79,7 +79,7 @@ fun RegistroScreen(
 
     IconButton(
         onClick = {
-            navController.navigate(Screen.Select.rout) {
+            navController.navigate(Screen.Login.rout) {
                 popUpTo(navController.graph.id) {
                     inclusive = true
                 }
@@ -192,7 +192,7 @@ fun RegistroScreen(
                             ).addOnCompleteListener {
                                 if (it.isSuccessful) {
                                     viewModel.Regsitro()
-                                    navController.navigate(Screen.Select.rout) {
+                                    navController.navigate(Screen.Login.rout) {
                                         popUpTo(navController.graph.id) {
                                             inclusive = true
                                         }
