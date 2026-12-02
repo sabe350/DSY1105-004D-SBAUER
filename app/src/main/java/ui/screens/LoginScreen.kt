@@ -175,7 +175,7 @@ fun LoginScreen(
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("¿No tiene cuenta? Registrarse")
+                Text("Registrarse")
             }
 
             Button(
