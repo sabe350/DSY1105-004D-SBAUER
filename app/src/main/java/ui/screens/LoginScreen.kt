@@ -204,7 +204,8 @@ fun LoginScreen(
 
                 )
                 Text("Acceder con Google",
-                    modifier = Modifier.padding(horizontal = 12.dp))
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                    Color.Black)
             }
 
             if (loginState.loginStateType == LoginState.LoginStateType.ERROR) {
